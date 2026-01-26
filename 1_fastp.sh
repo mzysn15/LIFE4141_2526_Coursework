@@ -39,6 +39,7 @@ fastp \
   --out2 "$OUTDIR/${SAMPLE}_R2.trimmed.fq.gz" \
   -l 50 \
   -h "$OUTDIR/${SAMPLE}.html" \
+  -j "$OUTDIR/${SAMPLE}.fastp.json" \
   &> "$OUTDIR/${SAMPLE}.log"
 
 echo "Finished fastp for $SAMPLE"
