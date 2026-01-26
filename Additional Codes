@@ -24,3 +24,8 @@ sum(is.infinite(fst$WEIR_AND_COCKERHAM_FST))
 fst_clean <- fst %>%
   filter(!is.na(WEIR_AND_COCKERHAM_FST) & 
          is.finite(WEIR_AND_COCKERHAM_FST))
+
+#create .txt files for Fst
+bcftools query -l /gpfs01/home/mzysn15/life4141/vcf/stick.100b.vcf.gz
+bcftools query -l /gpfs01/home/mzysn15/life4141/vcf/stick.100b.vcf.gz | grep "Obse" > obse.txt
+(#for obs, obse, obsm, scad)
