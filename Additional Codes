@@ -1,0 +1,26 @@
+#Additional codes I have used somewhere in the analyses/R, not SLURMED:
+
+#@BioinformaticsCoach/YT, For weir & cockerham Fst-this is not windowed, I visualised in R but did not use in report, did windowed also:
+vcftools --gzvcf stick.100b.vcf.gz --weir-fst-pop obse.txt --weir-fst-pop obsm.txt --out Obse_vs_Obsm_YT
+
+vcftools --gzvcf stick.100b.vcf.gz --weir-fst-pop obs.txt --weir-fst-pop Scad.txt --out Obs_vs_Scad_YT
+
+#Identify top 1% outliers for Fst-(0.995 for 0.05%)
+threshold_99 <- quantile(fst_data$MEAN_FST, 0.99, na.rm = TRUE)
+outliers <- fst_data %>% filter(MEAN_FST >= threshold_99)
+
+#SNP in chromosomes
+bcftools view -H stick.100b.vcf.gz | wc -l
+bcftools query -f '%CHROM\n' stick.100b.vcf.gz | sort | uniq -c > snp_counts_per_chr.txt
+cat snp_counts_per_chr.txt
+
+#Numerals -> Numbers
+fst <- fst %>%
+  mutate(CHROM = as.numeric(as.roman(gsub("^chr", "", CHROM))))
+
+#Error Ylim values-but I did not present these graphs generally
+sum(is.na(fst$WEIR_AND_COCKERHAM_FST))
+sum(is.infinite(fst$WEIR_AND_COCKERHAM_FST))
+fst_clean <- fst %>%
+  filter(!is.na(WEIR_AND_COCKERHAM_FST) & 
+         is.finite(WEIR_AND_COCKERHAM_FST))
